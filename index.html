@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Диана Панова — портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенный, деловой, живой — портфолио специалиста по автоматизации и внедрению
+   IDEA: страница ведёт себя как поток заявок в CRM — хаос входящих превращается в порядок
+   PICTURE: анимированная схема «каналы → процесс → результат» на бордовом поле; у каждого проекта своё живое демо
+   COLOUR and TYPE: белый, чёрный, бордо #7a1028; Unbounded для заголовков, Manrope для текста
+   LAYOUT: главная с карточками «проблема → решение», каждый проект на своей странице (#hash, работает и без JS) */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f0c0d);--ink:light-dark(#120d0f,#f4eef0);--soft:light-dark(#5e5458,#b9adb1);
+ --line:light-dark(#e9e1e3,#2a2124);--card:light-dark(#ffffff,#171214);--mist:light-dark(#f7eff1,#1c1417);
+ --bd:#7a1028;--bd2:light-dark(#9e1736,#d0355d);--blk:#0d0a0b;
+ --h:'Unbounded',system-ui,sans-serif;--b:'Manrope',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--b);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{overflow-wrap:anywhere;font-family:var(--h);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,50px)}
+h3{font-size:clamp(20px,2.2vw,28px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px);position:relative}
+.dark{background:var(--blk);color:#f4eef0;--line:#2a2124;--soft:#b9adb1;--card:#171214;--mist:#1c1417}
+.wine{background:var(--bd);color:#fff;--soft:#f0d3da;--line:rgba(255,255,255,.22)}
+.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+
+/* routing: каждый проект — своя страница */
+.pg{display:none}
+.pg:target{display:block}
+body:has(.pg:target) .home{display:none}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--bd2);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:sticky;top:12px;z-index:50;margin:12px max(3vw,12px) 0}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;
+ padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+.logo{font-family:var(--h);font-weight:600;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--bd);box-shadow:0 0 0 4px color-mix(in srgb,var(--bd) 22%,transparent)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;color:var(--soft);transition:.25s}
+.links a:hover{background:var(--mist);color:var(--ink)}
+.links a.cta{background:var(--bd);color:#fff}
+.links a.cta:hover{background:var(--bd2);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,72px)}
+.focus{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.fx{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font-family:var(--h);font-weight:600;font-size:clamp(15px,1.7vw,21px);line-height:1.2;padding:14px 22px;border-radius:999px;color:#fff;box-shadow:0 14px 30px -16px rgba(122,16,40,.8)}
+.fx.a{background:var(--bd)}.fx.b{background:var(--blk);box-shadow:0 14px 30px -16px rgba(0,0,0,.7)}
+.fx i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#7a1028;display:grid;place-items:center;font-size:14px;font-family:var(--b);font-weight:800}
+.fx:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+.fx.b:after{animation-delay:1.8s}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.js .fx{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}.js .fx.b{animation-delay:.12s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip.on{background:var(--bd);border-color:var(--bd);color:#fff}
+.name{font-size:clamp(54px,9vw,124px);line-height:.95;font-weight:700;letter-spacing:-.03em}
+.name span{display:block;overflow:hidden;padding-bottom:.04em}
+.name b{display:inline-block;font-weight:700}
+.name .ln2 b{color:var(--bd2)}
+.js .name b{transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.js .name .ln2 b{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:34em;margin-top:26px}
+.lead em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--bd) 28%,transparent) 62%)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);transition:.25s;font-size:15px}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill:hover{background:var(--bd);border-color:var(--bd);color:#fff}
+.flow{background:var(--bd);border-radius:32px;padding:18px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(122,16,40,.7)}
+.flow:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.16),transparent 55%)}
+.flow svg{display:block;width:100%;height:auto;position:relative}
+.flow .cap{position:relative;color:#f0d3da;font-size:13px;padding:2px 8px 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#2a2124;border:1px solid #2a2124;border-radius:24px;overflow:hidden}
+.stat{background:var(--blk);padding:28px 22px}
+.stat .n{font-family:var(--h);font-size:clamp(34px,3.6vw,48px);font-weight:600;color:#fff;white-space:nowrap}
+.stat .n small{font-size:.5em;color:#e2a2b2;margin-left:3px}
+.stat p{color:#b9adb1;font-size:14px;margin-top:8px;line-height:1.45}
+.marq{overflow:hidden;margin-top:48px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}
+.marq span{white-space:nowrap;font-weight:700;font-size:15px;padding:10px 18px;border:1px solid #3a2e32;border-radius:999px;color:#e9dfe2}
+.marq span:nth-child(4n+1){background:var(--bd);border-color:var(--bd);color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sh p{color:var(--soft);max-width:30em}
+
+/* project cards on home */
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;gap:14px;text-decoration:none;border:1px solid var(--line);border-radius:28px;background:var(--card);padding:clamp(22px,2.6vw,32px);transition:transform .4s,box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(60,10,22,.5);border-color:var(--bd2);outline:none}
+.pc-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.pc-top span{font-size:13px;font-weight:700;color:var(--soft)}
+.pc-top b{font-family:var(--h);font-weight:600;font-size:clamp(20px,2vw,26px);color:var(--bd2);text-align:right;line-height:1.1}
+.pc h3{font-size:clamp(22px,2.3vw,30px)}
+.ps{display:grid;gap:8px}
+.ps p{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15.5px;line-height:1.45}
+.ps em{font-style:normal;font-size:12px;font-weight:800;text-align:center;padding:4px 8px;border-radius:8px;background:var(--blk);color:#fff}
+.ps p+p em{background:var(--bd)}
+.dark .ps em{background:#fff;color:#120d0f}
+.go{margin-top:auto;font-weight:800;color:var(--bd2);display:inline-flex;gap:8px;align-items:center}
+.go i{font-style:normal;transition:transform .3s}
+.pc:hover .go i{transform:translateX(6px)}
+
+/* project page */
+.pg .band{padding-top:clamp(36px,5vw,64px)}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:99px;border:1px solid var(--line);margin-bottom:28px;min-height:44px}
+.back:hover{background:var(--mist)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;margin-bottom:18px}
+.meta span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.meta .st{background:var(--bd);color:#fff;border-color:var(--bd)}
+.pg h1{font-size:clamp(34px,5.6vw,72px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:clamp(18px,1.8vw,22px);color:var(--soft);max-width:36em;margin-top:18px}
+.psr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.psr>div{border-radius:24px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.psr small{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.85}
+.psr p{font-size:clamp(17px,1.5vw,19px);font-weight:600;line-height:1.42}
+.psr .p{background:var(--blk);color:#fff}
+.psr .s{background:var(--bd);color:#fff}
+.psr .r{border:2px solid var(--bd2)}
+.psr .r small{color:var(--bd2)}
+.psr .r b{font-family:var(--h);font-size:clamp(30px,3vw,40px);font-weight:600;color:var(--bd2);line-height:1}
+.demo{margin-top:24px;border-radius:30px;background:var(--mist);padding:clamp(18px,3vw,40px);display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;min-height:380px}
+.demo.w{background:var(--bd)}.demo.k{background:var(--blk)}
+.demo .side{flex:1 1 260px;max-width:420px;display:grid;gap:10px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+.det{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.det h3{margin-bottom:16px}
+.det ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.det li::marker{color:var(--bd2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--mist)}
+.tlink{display:inline-block;font-weight:800;text-decoration:none;border-bottom:2px solid var(--bd2);padding-bottom:1px;margin-top:14px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:26px 30px;border-radius:26px;background:var(--blk);color:#fff;text-decoration:none;transition:.3s;flex-wrap:wrap}
+.next:hover{background:var(--bd)}
+.next small{display:block;color:#b9adb1;font-weight:700;font-size:13px}
+.next b{font-family:var(--h);font-weight:600;font-size:clamp(20px,2.4vw,28px)}
+.next i{font-style:normal;font-size:28px}
+.step{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px}
+.step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bd);color:#fff;font-size:13px}
+.demo.w .step,.demo.k .step{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}
+.demo.w .step i{background:#fff;color:#7a1028}
+
+/* kanban */
+.kb{width:100%;max-width:760px;background:#fff;border-radius:20px;box-shadow:0 20px 40px -24px rgba(0,0,0,.4);overflow:hidden;color:#120d0f}
+.kb-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eee3e6;font-size:13px;font-weight:700}
+.kb-top i{font-style:normal;color:#7a1028}
+.kb-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;min-height:260px}
+.col{background:#f7f1f2;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.col h5{margin:2px 2px 4px;font-size:11.5px;font-weight:800;color:#6b5f63;display:flex;justify-content:space-between}
+.kc{background:#fff;border-radius:9px;padding:7px 8px;font-size:12px;line-height:1.3;box-shadow:0 1px 0 #e6dcdf;border-left:3px solid #7a1028}
+.kc u{text-decoration:none;display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;background:#120d0f;color:#fff;margin-bottom:3px}
+.col:last-child .kc{border-left-color:#1f8a55}
+
+/* phones */
+.ph{width:min(100%,270px);background:#120d0f;border-radius:34px;padding:9px;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);flex:none}
+.scr{background:#efe7e9;border-radius:26px;height:460px;display:flex;flex-direction:column;overflow:hidden}
+.bar{background:#fff;padding:12px 14px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #e4d9dc}
+.av{width:32px;height:32px;border-radius:50%;background:#7a1028;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.bar b{font-size:13px;color:#120d0f;display:block;line-height:1.2}
+.bar small{font-size:11px;color:#8a7d81}
+.msgs{flex:1;overflow:hidden;min-height:0;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.m{max-width:86%;font-size:12.5px;line-height:1.38;padding:7px 10px;border-radius:13px;color:#120d0f;background:#fff;align-self:flex-start;animation:pop .35s ease both}
+.m.u{align-self:flex-end;background:#7a1028;color:#fff}
+.kbd{display:grid;gap:4px;align-self:stretch;animation:pop .35s ease both}
+.kbd span{font-size:11.5px;font-weight:700;text-align:center;padding:6px;border-radius:9px;background:rgba(255,255,255,.75);color:#7a1028}
+.kbd span.hit{background:#7a1028;color:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:13px;padding:9px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a99ca0;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-3px);background:#7a1028}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* QC scan */
+.qc{width:100%;max-width:520px;background:#171214;border:1px solid #2f2528;border-radius:20px;padding:16px;position:relative;overflow:hidden;color:#f4eef0}
+.qc h6{margin:0 0 10px;font-size:13px;font-weight:800;display:flex;justify-content:space-between;color:#d8cbcf}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#211a1d;margin-bottom:6px;font-size:13px}
+.row em{font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.row em.ok{background:#1f8a55;color:#fff}.row em.bad{background:#d0355d;color:#fff}
+.scan{position:absolute;left:0;right:0;height:46px;top:40px;background:linear-gradient(transparent,rgba(208,53,93,.35),transparent);border-bottom:2px solid #d0355d;opacity:0}
+.js .scan{opacity:1;animation:scan 5s linear infinite}
+.js .row em{opacity:0;animation:tag 5s linear infinite}
+@keyframes scan{0%{transform:translateY(-30px)}100%{transform:translateY(240px)}}
+@keyframes tag{0%,4%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
+.bars{margin-top:14px;display:grid;gap:8px;font-size:12.5px;color:#b9adb1}
+.track{height:12px;border-radius:99px;background:#2a2124;overflow:hidden;margin-top:4px}
+.fillb{height:100%;width:var(--w);border-radius:99px;background:#6b5f63;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.fillb.b{background:#d0355d}
+.js .fillb:not(.go){width:0}
+
+/* KPI app */
+.kpi{width:100%;max-width:640px;background:#fff;color:#120d0f;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.kpi-h{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;background:#120d0f;color:#fff;font-size:13px;font-weight:700;flex-wrap:wrap}
+.kpi-h i{font-style:normal;background:#7a1028;padding:3px 10px;border-radius:99px;font-size:12px}
+.kpi-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid #eee3e6;font-size:12.5px;font-weight:700}
+.kpi-f span{padding:5px 10px;border-radius:8px;background:#f7eff1}
+.kpi-f b{color:#7a1028}
+.kr{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,.6fr)) minmax(0,1.4fr);gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid #f2eaec;font-size:13px}
+.kr.hd{font-size:11.5px;font-weight:800;color:#6b5f63}
+.kr span:nth-child(n+2):nth-child(-n+4){text-align:right;font-variant-numeric:tabular-nums}
+.kbar{display:flex;align-items:center;gap:8px}
+.kbar div{flex:1;height:10px;border-radius:99px;background:#f2eaec;overflow:hidden}
+.kbar div i{display:block;height:100%;border-radius:99px;background:#7a1028;width:var(--w);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.js .kbar div i:not(.go){width:0}
+.kbar b{font-size:12.5px;width:3em;text-align:right}
+
+/* NAG */
+.nag{width:100%;max-width:640px;display:grid;gap:16px}
+.fnl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto;width:100%}
+.fnl div{text-align:center;font-size:11px;font-weight:700;color:var(--soft)}
+.fnl svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.fnl path{fill:none;stroke:var(--soft);stroke-width:2}
+.fnl .live path{fill:var(--bd);stroke:var(--bd)}
+.fnl .live{color:var(--bd2)}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.route .bx{font-size:13px;font-weight:700;padding:10px;border-radius:12px;background:var(--mist);text-align:center;line-height:1.3}
+.route .bx.c{background:var(--bd);color:#fff}
+.route .ar{color:var(--bd2);font-weight:800}
+.js .route .ar{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.mini b{font-family:var(--h);font-size:26px;font-weight:600;display:block;color:var(--bd2)}
+.mini span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+
+/* bug game (works without JS) */
+.game{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:20px;color:#120d0f;box-shadow:0 24px 50px -30px rgba(0,0,0,.5);counter-reset:f}
+.game h6{margin:0 0 4px;font-size:15px;font-weight:800}
+.game .hint{font-size:12.5px;color:#6b5f63;margin-bottom:14px}
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.fld{display:block;position:relative;margin:0 0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fld small{display:block;font-size:11.5px;font-weight:700;color:#6b5f63;margin-bottom:4px}
+.fld span{display:block;border:1.5px solid #e3d8db;border-radius:11px;padding:11px 12px;font-size:15px;transition:.25s;min-height:44px}
+.fld em{display:none;font-style:normal;font-size:12.5px;font-weight:700;color:#7a1028;margin-top:5px}
+.fld.okf em{color:#1f8a55}
+.sr:focus-visible~span{box-shadow:0 0 0 3px rgba(122,16,40,.3)}
+.sr:checked~em{display:block;animation:pop .3s ease both}
+.bug:checked{counter-increment:f}
+.bug:checked~span{border-color:#7a1028;background:#fbeff2}
+.okf .sr:checked~span{border-color:#1f8a55}
+.fld.sub span{background:#120d0f;color:#fff;text-align:center;font-weight:700;border-color:#120d0f}
+.fld.sub .bug:checked~span{background:#7a1028;border-color:#7a1028}
+.gs{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:13px;font-weight:700}
+#gcount::after{content:counter(f) " из 3"}
+.gs button{font:inherit;font-size:13px;border:1px solid #e3d8db;background:#fff;color:#120d0f;border-radius:99px;padding:8px 16px;cursor:pointer;min-height:44px}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:#e3d8db;transition:.3s}
+.game:has(.b1:checked) .dots i:nth-child(1),.game:has(.b2:checked) .dots i:nth-child(2),.game:has(.b3:checked) .dots i:nth-child(3){background:#7a1028}
+.done{display:none;margin-top:10px;font-size:13px;font-weight:700;color:#1f8a55}
+.game:has(.b1:checked):has(.b2:checked):has(.b3:checked) .done{display:block}
+
+/* events: team board */
+.ev{width:100%;max-width:680px;background:#fff;color:#120d0f;border-radius:20px;padding:16px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.ev-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;margin-bottom:12px}
+.ev-h span{color:#7a1028}
+.evr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px;font-size:12.5px;font-weight:700}
+.evt{position:relative;height:30px;background:#f7f1f2;border-radius:9px}
+.evt i{position:absolute;top:4px;bottom:4px;left:var(--l);width:var(--w);border-radius:7px;background:#7a1028;color:#fff;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.evt i.k{background:#120d0f}
+.js .evt i:not(.go){transform:scaleX(0)}
+.ev-day{display:flex;justify-content:flex-end;font-size:11.5px;font-weight:800;color:#7a1028;margin-top:6px}
+.evc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:680px}
+.evc div{border-radius:18px;padding:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
+.evc b{font-family:var(--h);font-weight:600;font-size:17px;display:block;margin-bottom:4px}
+.evc span{font-size:13px;color:#f0d3da}
+
+/* experience */
+.exp{display:grid;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,40px);padding:32px 0;border-bottom:1px solid var(--line);align-items:start}
+.wm{width:110px;height:110px;border-radius:26px;display:grid;place-items:center;font-family:var(--h);font-weight:700;font-size:20px;text-align:center;line-height:1.05;transition:transform .5s}
+.job:hover .wm{transform:rotate(-6deg) scale(1.04)}
+.wm.b{background:var(--bd);color:#fff}
+.wm.c{border:2px solid #f4eef0;font-size:16px}
+.job h3{font-size:clamp(20px,2vw,26px)}
+.job .when{color:var(--soft);font-size:14px;margin-top:8px}
+.job .role{font-weight:800;margin-top:12px;color:#e2a2b2}
+.job ul{margin:0;padding-left:20px;display:grid;gap:7px}
+.job li::marker{color:#d0355d}
+
+/* process */
+.tabs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.tl{display:grid;gap:8px}
+.tab{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:18px;padding:16px 20px;cursor:pointer;transition:.3s;min-height:56px}
+.tab b{font-family:var(--h);font-weight:600;font-size:17px}
+.tab small{color:var(--soft);font-size:13px;text-align:right}
+.tab[aria-selected=true]{background:var(--bd);border-color:var(--bd);color:#fff}
+.tab[aria-selected=true] small{color:#f0d3da}
+.tab:focus-visible{outline:3px solid var(--bd2);outline-offset:2px}
+.panel{border-radius:26px;background:var(--blk);color:#f4eef0;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px;min-height:320px;position:relative;overflow:hidden}
+.panel:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:40px solid var(--bd);opacity:.55}
+.panel>*{position:relative;z-index:1;animation:pop .45s ease both}
+.panel[hidden]{display:none}
+.panel h3{color:#fff}
+.panel .q{font-size:clamp(19px,1.8vw,23px);color:#e2a2b2;font-weight:600}
+.panel p{color:#cfc3c7;max-width:34em}
+.panel .ex{margin-top:auto;font-size:14px;color:#fff;background:#211a1d;border-radius:14px;padding:12px 14px}
+html:not(.js) .tl{display:none}html:not(.js) .tabs{grid-template-columns:minmax(0,1fr)}html:not(.js) .pw{display:grid;gap:12px}html:not(.js) .panel[hidden]{display:flex}html:not(.js) .panel{min-height:0}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px)}
+.about .tx{display:grid;gap:16px;font-size:17px}
+.about .tx p:first-child{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.45}
+.path{margin-top:18px;font-weight:800;color:var(--bd2)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.trio div{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card)}
+.trio b{font-family:var(--h);font-weight:600;font-size:19px;display:block;margin-bottom:8px}
+.trio p{color:var(--soft);font-size:15px}
+
+/* edu */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.ed{display:grid;gap:12px}
+.ei{border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap;background:var(--card)}
+.ei b{display:block;font-size:17px}
+.ei span{color:var(--soft);font-size:14.5px}
+.ei em{font-style:normal;font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--mist);white-space:nowrap}
+.cert{display:block;width:100%;transform:rotate(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);border-radius:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);cursor:zoom-in}
+.cert:hover,.cert:focus-visible{transform:rotate(0) scale(1.02)}
+.cert img{display:block;width:100%;height:auto;border-radius:16px}
+.ai{margin-top:6px;background:var(--bd);color:#fff;border-radius:22px;padding:22px 24px}
+.ai b{font-family:var(--h);font-weight:600;font-size:18px;display:block;margin-bottom:6px}
+.ai p{color:#f6dfe5;font-size:15px}
+.lb{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:16px}
+.lb:target{display:flex}
+.lbx{position:absolute;inset:0;background:rgba(13,10,11,.85)}
+.lbi{position:relative;max-width:min(94vw,1000px);width:100%}
+.lbi img{width:100%;border-radius:14px;display:block}
+.lbc{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;background:#fff;color:#120d0f;display:grid;place-items:center;font-size:24px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:22px}
+.open i{width:10px;height:10px;border-radius:50%;background:#4fe39a;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,227,154,.7)}70%,100%{box-shadow:0 0 0 12px rgba(79,227,154,0)}}
+.big{font-size:clamp(34px,5.6vw,72px);line-height:1;font-weight:700}
+.contact p.s{margin-top:20px;font-size:18px;color:#f6dfe5;max-width:30em}
+.cl{display:grid;gap:10px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.1);text-decoration:none;transition:.3s;flex-wrap:wrap;min-height:60px}
+.ci:hover{background:#fff;color:var(--bd)}
+.ci a{text-decoration:none}
+.ci small{font-size:13px;opacity:.75;font-weight:700}
+.ci b{font-size:17px;overflow-wrap:anywhere}
+.ci button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:6px 12px;cursor:pointer;min-height:34px}
+html:not(.js) .ci button{display:none}
+footer{background:var(--blk);color:#8f8286;padding:26px max(5vw,18px);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ .hero,.tabs,.about,.edu,.contact,.det{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:1/-1}
+ .psr{grid-template-columns:minmax(0,1fr)}
+ .job{grid-template-columns:90px minmax(0,1fr)}.job ul{grid-column:1/-1}
+ .wm{width:84px;height:84px;border-radius:20px;font-size:15px}.wm.c{font-size:12px}
+}
+@media(max-width:720px){.pcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .links{width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}
+ .nav{border-radius:24px}
+ .kb-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route{grid-template-columns:minmax(0,1fr)}.route .ar{transform:rotate(90deg);justify-self:center}
+ .js .route .ar{animation:none}
+ .trio,.mini,.evc{grid-template-columns:minmax(0,1fr)}
+ .fnl{gap:5px}.fnl div{font-size:9.5px}
+ .tab small{display:none}
+ .scr{height:430px}
+ .ps p{grid-template-columns:minmax(0,1fr);gap:4px}.ps em{justify-self:start}
+ .kr{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.55fr));font-size:12px;padding:9px 12px}
+ .kr .kbar{grid-column:1/-1}.kr.hd span:last-child{display:none}
+ .evr{grid-template-columns:minmax(0,1fr)}.evt i{left:calc(var(--l)*.5);width:max(var(--w),132px)}
+ .pc-top{flex-direction:column}.pc-top b{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}.js .name b{transform:none}.js .row em{opacity:1}.js .scan{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav><div class="nav">
+ <a class="logo" href="#top"><i></i>Диана Панова</a>
+ <div class="links">
+  <a href="#work">Проекты</a><a href="#exp">Опыт</a><a href="#process">Подход</a><a href="#about">Обо мне</a><a class="cta" href="#contact">Связаться</a>
+ </div>
+</div></nav>
+
+<main class="home">
+<header class="band grid-bg" id="top" style="padding-bottom:clamp(48px,6vw,88px)">
+ <div class="wrap hero">
+  <div>
+   <div class="focus">
+    <span class="fx a"><i>✓</i>Организация команды</span><span class="fx b"><i>✓</i>Администрирование проектов</span>
+   </div>
+   <div class="chips">
+    <span class="chip">Автоматизация процессов</span><span class="chip">Внедрение CRM</span><span class="chip">Telegram-боты</span><span class="chip">ИИ-инструменты</span>
+   </div>
+   <h1 class="name"><span><b>Диана</b></span><span class="ln2"><b>Панова</b></span></h1>
+   <p class="lead"><em>Организую работу команды и администрирую проекты</em>: распределяю задачи, держу сроки, встречи и отчётность. А ещё нахожу, где процессы застревают, — описываю их, автоматизирую и учу людей работать по-новому.</p>
+   <div class="btns">
+    <a class="btn fill" href="#work">Смотреть проекты →</a>
+    <a class="btn" href="https://t.me/dakzzzza" target="_blank" rel="noopener">Telegram @dakzzzza</a>
+   </div>
+  </div>
+  <div class="flow rv" aria-label="Схема: обращения из каналов проходят через правила и автоматизацию и превращаются в результат">
+   <div class="cap"><span>Как я работаю с потоком задач</span><span>хаос → система</span></div>
+   <svg viewBox="0 0 520 400" role="img">
+    <defs>
+     <path id="i1" d="M118 70 C200 70 200 200 236 200"/><path id="i2" d="M118 160 C190 160 200 200 236 200"/>
+     <path id="i3" d="M118 250 C190 250 200 200 236 200"/><path id="i4" d="M118 340 C200 340 200 200 236 200"/>
+     <path id="o1" d="M324 200 C360 200 360 100 400 100"/><path id="o2" d="M324 200 L400 200"/><path id="o3" d="M324 200 C360 200 360 300 400 300"/>
+    </defs>
+    <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6"><use href="#i1"/><use href="#i2"/><use href="#i3"/><use href="#i4"/></g>
+    <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5"><use href="#o1"/><use href="#o2"/><use href="#o3"/></g>
+    <g font-family="Manrope,sans-serif" font-size="14" font-weight="700">
+     <g fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)"><rect x="10" y="50" width="108" height="40" rx="20"/><rect x="10" y="140" width="108" height="40" rx="20"/><rect x="10" y="230" width="108" height="40" rx="20"/><rect x="10" y="320" width="108" height="40" rx="20"/></g>
+     <g fill="#fff" text-anchor="middle"><text x="64" y="75">Сайт</text><text x="64" y="165">Meta</text><text x="64" y="255">Telegram</text><text x="64" y="345">Чаты</text></g>
+     <g fill="#fff"><rect x="400" y="80" width="112" height="40" rx="12"/><rect x="400" y="180" width="112" height="40" rx="12"/><rect x="400" y="280" width="112" height="40" rx="12"/></g>
+     <g fill="#7a1028" font-size="13"><text x="414" y="105">✓ Менеджер</text><text x="414" y="205">✓ Сделка</text><text x="414" y="305">✓ Отчёт</text></g>
+    </g>
+    <circle cx="280" cy="200" r="70" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"><animate attributeName="r" values="56;84" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="280" cy="200" r="54" fill="#fff"/>
+    <text x="280" y="196" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="13" font-weight="700" fill="#7a1028">Процесс</text>
+    <text x="280" y="215" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="700" fill="#7a1028">бот · CRM · ИИ</text>
+    <g fill="#fff">
+     <circle r="5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#i1"/></animateMotion></circle>
+     <circle r="5"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite"><mpath href="#i2"/></animateMotion></circle>
+     <circle r="5"><animateMotion dur="2s" begin="1.1s" repeatCount="indefinite"><mpath href="#i3"/></animateMotion></circle>
+     <circle r="5"><animateMotion dur="2.4s" begin=".3s" repeatCount="indefinite"><mpath href="#i4"/></animateMotion></circle>
+     <circle r="6"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+     <circle r="6"><animateMotion dur="1.4s" begin=".2s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle>
+     <circle r="6"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band dark">
+ <div class="wrap">
+  <div class="stats">
+   <div class="stat rv"><div class="n"><span data-to="75" data-pre="−">−75</span><small>%</small></div><p>времени на оценку качества после внедрения ИИ-помощника</p></div>
+   <div class="stat rv"><div class="n"><span data-to="30" data-pre="−">−30</span><small>%</small></div><p>ручной нагрузки на поддержку после доработки сценариев чат-бота</p></div>
+   <div class="stat rv"><div class="n"><span data-to="4.8" data-dec="1">4,8</span><small>/ 5</small></div><p>средняя оценка клиентов (CSAT), рост на 4%</p></div>
+   <div class="stat rv"><div class="n"><span data-to="7">7</span></div><p>воронок спроектировано в Binotel CRM, 2 из них — в ежедневной работе</p></div>
+   <div class="stat rv"><div class="n"><span data-to="10" data-pre="до ">до 10</span></div><p>сотрудников в смене поддержки под моей координацией</p></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div><span>Binotel CRM</span><span>Bitrix24</span><span>Telegram-боты</span><span>ИИ-оценка диалогов</span><span>Claude</span><span>Описание бизнес-процессов</span><span>Технические задания</span><span>Баг-репорты</span><span>Базы знаний</span><span>Обучение персонала</span><span>KPI: FRT · TTR · CSAT</span><span>Организация мероприятий</span><span>Team management</span><span>Project management</span><span>Binotel CRM</span><span>Bitrix24</span><span>Telegram-боты</span><span>ИИ-оценка диалогов</span><span>Claude</span><span>Описание бизнес-процессов</span><span>Технические задания</span><span>Баг-репорты</span><span>Базы знаний</span><span>Обучение персонала</span><span>KPI: FRT · TTR · CSAT</span><span>Организация мероприятий</span><span>Team management</span><span>Project management</span></div></div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="sh rv"><h2>Проекты</h2><p>У каждого проекта своя страница: какую проблему он решает, что я сделала, живое демо и результат.</p></div>
+  <div class="pcs">
+   <a class="pc rv" href="#upcrm"><div class="pc-top"><span>Собственный продукт · 2026</span><b>Скоро запуск</b></div><h3>UpCrm — своя CRM</h3>
+    <div class="ps"><p><em>Проблема</em>Заявки из мессенджеров, соцсетей и сайта теряются по разным чатам</p><p><em>Решение</em>CRM, где все каналы собраны в одну воронку</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#ai-qc"><div class="pc-top"><span>ИИ-автоматизация · Чиббис</span><b>−75% времени</b></div><h3>ИИ-помощник для оценки диалогов</h3>
+    <div class="ps"><p><em>Проблема</em>Качество поддержки проверяли вручную, читая диалоги часами</p><p><em>Решение</em>ИИ оценивает диалоги по критериям и подсвечивает ошибки</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#kpi"><div class="pc-top"><span>Приложение в Bitrix24 · Чиббис</span><b>KPI прозрачно</b></div><h3>Приложение для расчёта KPI</h3>
+    <div class="ps"><p><em>Проблема</em>Сотрудникам было непонятно, из чего складывается их KPI</p><p><em>Решение</em>Приложение внутри Bitrix24 считает KPI, и расчёт видят все</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#legalpart"><div class="pc-top"><span>Telegram-бот · 2026</span><b>Запись + оплата</b></div><h3>@LegalPartbot</h3>
+    <div class="ps"><p><em>Проблема</em>Запись к юристу шла через переписку: услуги, время, оплата</p><p><em>Решение</em>Бот показывает услуги, записывает на приём и принимает оплату</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#workbridge"><div class="pc-top"><span>Telegram-бот · 2026</span><b>Ответ сразу</b></div><h3>@NAGWorkbridgeHelpBot</h3>
+    <div class="ps"><p><em>Проблема</em>Однотипные вопросы пользователей WorkBridge отнимали время команды</p><p><em>Решение</em>Бот закрывает типовые вопросы, сложные передаёт специалисту</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#nag-crm"><div class="pc-top"><span>Внедрение CRM · NAG</span><b>7 воронок</b></div><h3>Работа с заявками в Binotel CRM</h3>
+    <div class="ps"><p><em>Проблема</em>Заявки с сайта и из Meta приходили без правил и этапов</p><p><em>Решение</em>Описала этапы, распределение и доступы, обучила команду</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#trainer"><div class="pc-top"><span>Обучение · 2026</span><b>Попробуйте сами</b></div><h3>Интерактивный тренажёр</h3>
+    <div class="ps"><p><em>Проблема</em>Новички учатся работать в программах на живых задачах и ошибаются в работе</p><p><em>Решение</em>Тренажёр с заданиями и мгновенной проверкой ответа</p></div><span class="go">Открыть проект <i>→</i></span></a>
+   <a class="pc rv" href="#events"><div class="pc-top"><span>Студенчество · САФУ</span><b>3 формата</b></div><h3>Организация мероприятий</h3>
+    <div class="ps"><p><em>Проблема</em>Много людей, задач и сроков — и всё должно сойтись в один день</p><p><em>Решение</em>Распределяла задачи в команде и следила за сроками и итогом</p></div><span class="go">Открыть проект <i>→</i></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band dark grid-bg" id="exp" style="--line:#1d1619">
+ <div class="wrap">
+  <div class="sh rv"><h2>Опыт</h2><p>2 года 9 месяцев: поддержка, координация команды, внедрение CRM и автоматизация.</p></div>
+  <div class="exp">
+   <div class="job rv"><div class="wm b" style="background:#fff;color:#7a1028">NAG</div>
+    <div><h3>NAG Marketing Investment Group</h3><div class="when">сентябрь — ноябрь 2026 · инвестиционная и маркетинговая группа</div><div class="role">Специалист по внедрению и сопровождению CRM</div></div>
+    <ul><li>Спроектировала процесс обработки заявок в Binotel CRM: этапы, распределение заявок с сайта и Meta, права доступа</li><li>7 воронок, 2 в работе; база знаний и инструкции, обучение 4 сотрудников</li><li>Предложения к ТЗ сайта нового проекта, 4+ баг-репорта разработчикам</li><li>2 Telegram-бота для автоматизации задач отдела продаж</li></ul></div>
+   <div class="job rv"><div class="wm b">Чиббис</div>
+    <div><h3>Чиббис</h3><div class="when">август 2024 — июль 2026 · сервис доставки еды</div><div class="role">Старший специалист службы заботы</div></div>
+    <ul><li>ИИ-помощник для оценки диалогов: −75% времени на контроль качества</li><li>Приложение в Bitrix24 для расчёта KPI сотрудников — расчёт стал прозрачным для всех</li><li>Координация смены до 10 сотрудников; KPI по FRT, TTR и CSAT; обучение и разборы ошибок — оценка выросла на 4% до 4,8</li><li>Сценарии чат-бота: −30% ручной нагрузки; автоблокировка в Bitrix</li></ul></div>
+   <div class="job rv"><div class="wm c">Проф<br>макс</div>
+    <div><h3>Профмакс</h3><div class="when">ноябрь 2023 — апрель 2024 · розница</div><div class="role">Ассистент руководителя подбора персонала</div></div>
+    <ul><li>Координация этапов подбора, первичные собеседования, планирование встреч руководителя</li><li>Материалы для адаптации новичков — интерес к компании вырос на 15%</li><li>Командные мероприятия: площадки, подрядчики</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <div class="sh rv"><h2>Как я внедряю изменения</h2><p>Пять шагов, которые повторяются в каждом проекте — от CRM до бота.</p></div>
+  <div class="tabs rv">
+   <div class="tl" role="tablist" id="tl"><button class="tab" role="tab" type="button" aria-selected="true" tabindex="0"><b>Найти</b><small>где болит</small></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><b>Описать</b><small>процесс и правила</small></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><b>Автоматизировать</b><small>бот, CRM, ИИ</small></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><b>Внедрить</b><small>люди и инструкции</small></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><b>Измерить</b><small>цифры до и после</small></button></div>
+   <div class="pw" id="pw">
+    <div class="panel" role="tabpanel"><h3>Найти</h3><div class="q">Где задачи застревают и ошибки повторяются?</div><p>Смотрю на процесс глазами клиента и сотрудника: какие шаги делаются руками, где теряются заявки, что тормозит команду.</p><div class="ex">Пример: в поддержке оценка качества занимала часы ручного чтения диалогов.</div></div>
+    <div class="panel" role="tabpanel" hidden><h3>Описать</h3><div class="q">Как это должно работать?</div><p>Этапы, роли, права доступа, правила распределения. Пишу ТЗ и сценарии так, чтобы их поняли и разработчики, и сотрудники.</p><div class="ex">Пример: этапы сделок и правила распределения заявок в Binotel CRM.</div></div>
+    <div class="panel" role="tabpanel" hidden><h3>Автоматизировать</h3><div class="q">Что может сделать система вместо человека?</div><p>Подбираю инструмент под задачу: Telegram-бот, воронка или приложение в CRM, ИИ-помощник, автоблокировка. Тестирую и пишу баг-репорты до запуска.</p><div class="ex">Пример: приложение в Bitrix24 само считает KPI сотрудников.</div></div>
+    <div class="panel" role="tabpanel" hidden><h3>Внедрить</h3><div class="q">Как сделать, чтобы этим пользовались?</div><p>База знаний, инструкции, обучение и разбор ошибок. Изменение работает, только когда команда понимает, зачем оно.</p><div class="ex">Пример: обучение 4 сотрудников работе в CRM, еженедельные разборы ошибок в поддержке.</div></div>
+    <div class="panel" role="tabpanel" hidden><h3>Измерить</h3><div class="q">Стало ли лучше?</div><p>Сравниваю метрики до и после: FRT, TTR, CSAT, время на рутину. Если эффекта нет — возвращаюсь к первому шагу.</p><div class="ex">Пример: −75% времени на контроль качества, −30% ручной нагрузки.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band grid-bg" id="about" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="about">
+   <div class="rv"><h2>Мне интересно, почему процесс не работает</h2><p class="path">мероприятия → поддержка → CRM → автоматизация</p></div>
+   <div class="tx rv">
+    <p>Ещё в университете я организовывала мероприятия — БСФ, «Время первых», Школу актива — и училась распределять задачи так, чтобы команда успевала к сроку.</p>
+    <p>В «Чиббисе» координировала смену поддержки, создала ИИ-помощника для оценки диалогов и приложение в Bitrix24, которое сделало расчёт KPI прозрачным для всей команды.</p>
+    <p>В NAG выстроила логику работы с входящими заявками в CRM и сделала ботов для отдела продаж. Параллельно развиваю свою CRM — UpCrm — и делаю ботов для клиентов.</p>
+    <p>Ищу роль, где смогу автоматизировать процессы, внедрять новые инструменты и координировать работу команды — и видеть результат в цифрах.</p>
+   </div>
+  </div>
+  <div class="trio">
+   <div class="rv"><b>Вижу узкие места</b><p>Поддержка научила смотреть на процесс глазами клиента и сотрудника одновременно.</p></div>
+   <div class="rv"><b>Довожу до внедрения</b><p>Не только придумать, но и описать, протестировать, обучить людей и написать инструкцию.</p></div>
+   <div class="rv"><b>Считаю результат</b><p>FRT, TTR, CSAT, время на рутину — меряю до и после, чтобы эффект был виден.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="edu" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="sh rv"><h2>Образование</h2></div>
+  <div class="edu">
+   <div class="ed rv">
+    <div class="ei"><div><b>Бакалавр · Менеджмент</b><span>САФУ им. М. В. Ломоносова, Архангельск · «Управление современными организациями»</span></div><em>2026</em></div>
+    <div class="ei"><div><b>Claude 101</b><span>Anthropic · сертификат о прохождении курса</span></div><em>Сертификат</em></div>
+    <div class="ei"><div><b>Языки</b><span>Русский — родной · английский — B2 · узбекский — A1</span></div><em>3 языка</em></div>
+    <div class="ai"><b>ИИ — мой рабочий инструмент</b><p>С помощью Claude я собрала прототип CRM, тренажёр, сценарии ботов и ИИ-помощника для оценки диалогов. ИИ ускоряет работу, а решения и ответственность за результат остаются за мной.</p></div>
+   </div>
+   <div class="rv" style="padding:10px">
+    <a class="cert" href="#cert" aria-label="Открыть сертификат Claude 101 крупно"><img src="cert.jpg" alt="Сертификат Anthropic: Diana Panova has completed Claude 101"></a>
+    <p class="note" style="margin-top:16px">Нажмите, чтобы увеличить</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band wine" id="contact">
+ <div class="wrap contact">
+  <div class="rv">
+   <div class="open"><i></i>Открыта к предложениям</div>
+   <h2 class="big">Давайте автоматизируем ваши процессы</h2>
+   <p class="s">Управление проектами, внедрение CRM и автоматизация. Ташкент — на месте или удалённо, готова к командировкам.</p>
+  </div>
+  <div class="cl rv">
+   <a class="ci" href="https://t.me/dakzzzza" target="_blank" rel="noopener"><small>Telegram · удобнее всего</small><b>@dakzzzza</b></a>
+   <div class="ci"><small>Email</small><a href="mailto:dianapanova451@gmail.com"><b>dianapanova451@gmail.com</b></a><button type="button" data-copy="dianapanova451@gmail.com">Копировать</button></div>
+   <div class="ci"><small>Телефон</small><a href="tel:+998935601232"><b>+998 93 560 12 32</b></a><button type="button" data-copy="+998935601232">Копировать</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ============ PROJECT PAGES ============ -->
+
+<article class="pg" id="upcrm"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Собственный продукт · 2026</span><span class="st">Готовится к запуску на сервере</span></div>
+ <h1>UpCrm — «Все каналы. Один поток.»</h1>
+ <p class="sub">Моя CRM для рынка СНГ: обращения из мессенджеров, соцсетей и сайта попадают в одну воронку.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Малый бизнес принимает заявки в Telegram, WhatsApp, Instagram и на сайте. Сообщения теряются по чатам, а менеджер не видит, на каком этапе клиент.</p></div>
+  <div class="s"><small>Решение</small><p>CRM, где все каналы сходятся в одну воронку: каждая заявка становится карточкой и проходит этапы от «Новой» до «Оплачено».</p></div>
+  <div class="r"><small>Результат</small><b>Прототип</b><p>Рабочий прототип и презентация для партнёров. В ближайшее время — запуск на сервере.</p></div>
+ </div>
+ <div class="demo w"><div class="kb">
+  <div class="kb-top"><span>UpCrm · Воронка продаж</span><i>● live</i></div>
+  <div class="kb-cols" id="kb"><div class="col"><h5>Новые<span>2</span></h5><div class="kc"><u>TG</u><br>Консультация</div><div class="kc"><u>WA</u><br>Повторный заказ</div></div><div class="col"><h5>В работе<span>2</span></h5><div class="kc"><u>IG</u><br>Запрос прайса</div><div class="kc"><u>TG</u><br>Вопрос по тарифу</div></div><div class="col"><h5>Счёт<span>2</span></h5><div class="kc"><u>Сайт</u><br>Заявка на демо</div><div class="kc"><u>Сайт</u><br>Звонок менеджеру</div></div><div class="col"><h5>Оплачено<span>0</span></h5></div></div>
+ </div></div>
+ <p class="note">Демо воронки: карточки сами переходят по этапам</p>
+ <div class="det">
+  <div><h3>Что я сделала</h3><ul><li>Сформулировала идею продукта и рынок — малый и средний бизнес СНГ</li><li>Описала бизнес-логику: каналы, этапы сделки, роли</li><li>Собрала HTML-прототип и протестировала сценарии</li><li>Подготовила презентацию для партнёров</li></ul></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Бизнес-процессы</span><span>Прототипирование</span><span>Тестирование</span><span>Claude</span></div></div>
+ </div>
+ <a class="next" href="#ai-qc"><div><small>Следующий проект</small><b>ИИ-помощник для оценки диалогов</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="ai-qc"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Чиббис · 2024–2026</span><span class="st">ИИ-автоматизация</span></div>
+ <h1>ИИ-помощник для оценки диалогов</h1>
+ <p class="sub">Помощник, который проверяет качество консультаций поддержки вместо ручного чтения каждого диалога.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Чтобы оценить качество поддержки, старшему смены приходилось вручную читать диалоги один за другим. На это уходили часы, а часть ошибок всё равно пропускалась.</p></div>
+  <div class="s"><small>Решение</small><p>Создала ИИ-помощника: он оценивает диалоги по критериям качества и подсвечивает ошибки. Человек разбирает только спорные случаи.</p></div>
+  <div class="r"><small>Результат</small><b>−75%</b><p>времени на контроль качества. Оценка клиентов держится на уровне 4,8 из 5.</p></div>
+ </div>
+ <div class="demo k"><div class="qc">
+  <h6><span>Оценка диалогов</span><span style="color:#e2a2b2">ИИ-помощник</span></h6>
+  <div class="scan"></div>
+  <div class="row"><span>Диалог · статус заказа</span><em class="ok" style="animation-delay:.2s">OK</em></div>
+  <div class="row"><span>Диалог · возврат средств</span><em class="bad" style="animation-delay:1.1s">Нет решения</em></div>
+  <div class="row"><span>Диалог · смена адреса</span><em class="ok" style="animation-delay:2s">OK</em></div>
+  <div class="row"><span>Диалог · жалоба на курьера</span><em class="bad" style="animation-delay:2.9s">Тон ответа</em></div>
+  <div class="row"><span>Диалог · промокод</span><em class="ok" style="animation-delay:3.8s">OK</em></div>
+  <div class="bars"><div>Время на контроль качества: было<div class="track"><div class="fillb" style="--w:100%"></div></div></div><div>Стало<div class="track"><div class="fillb b" style="--w:25%"></div></div></div></div>
+ </div></div>
+ <p class="note">Диалоги в демо условные</p>
+ <div class="det">
+  <div><h3>Что ещё автоматизировала в Чиббисе</h3><ul><li>Доработала сценарии чат-бота для типовых запросов — ручная нагрузка на команду снизилась на 30%</li><li>Создала базу ресторанов со стабильным меню и настроила автоблокировку в Bitrix — повторные ручные проверки меню ушли</li><li>Приложение для расчёта KPI в Bitrix24 — <a href="#kpi" class="tlink" style="margin:0">смотреть проект</a></li></ul></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>ИИ</span><span>Контроль качества</span><span>Чат-бот</span><span>Bitrix24</span></div></div>
+ </div>
+ <a class="next" href="#kpi"><div><small>Следующий проект</small><b>Приложение для расчёта KPI</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="kpi"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Чиббис · 2024–2026</span><span class="st">Приложение в Bitrix24</span></div>
+ <h1>Приложение для расчёта KPI</h1>
+ <p class="sub">Приложение внутри Bitrix24, которое считает KPI сотрудников поддержки и показывает расчёт каждому.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>KPI сотрудников считались вне системы, и людям было непонятно, из чего складывается их оценка. Это рождало вопросы и споры.</p></div>
+  <div class="s"><small>Решение</small><p>Создала приложение прямо в Bitrix24: оно собирает показатели FRT, TTR и CSAT и считает KPI по понятной формуле.</p></div>
+  <div class="r"><small>Результат</small><b>Прозрачно</b><p>Расчёт KPI открыт для всех: каждый сотрудник видит свои показатели и понимает, как получилась оценка.</p></div>
+ </div>
+ <div class="demo w"><div class="kpi">
+  <div class="kpi-h"><span>KPI смены · Bitrix24</span><i>расчёт виден всем</i></div>
+  <div class="kpi-f"><span>FRT — первый ответ</span><b>+</b><span>TTR — решение</span><b>+</b><span>CSAT — оценка клиента</span><b>=</b><span>KPI</span></div>
+  <div class="kr hd"><span>Сотрудник</span><span>FRT</span><span>TTR</span><span>CSAT</span><span>KPI</span></div>
+  <div class="kr"><span>Сотрудник А</span><span>1:20</span><span>9 мин</span><span>4,9</span><div class="kbar"><div><i style="--w:94%"></i></div><b>94%</b></div></div>
+  <div class="kr"><span>Сотрудник Б</span><span>1:45</span><span>11 мин</span><span>4,8</span><div class="kbar"><div><i style="--w:86%"></i></div><b>86%</b></div></div>
+  <div class="kr"><span>Сотрудник В</span><span>2:10</span><span>14 мин</span><span>4,7</span><div class="kbar"><div><i style="--w:78%"></i></div><b>78%</b></div></div>
+  <div class="kr"><span>Сотрудник Г</span><span>3:05</span><span>17 мин</span><span>4,6</span><div class="kbar"><div><i style="--w:67%"></i></div><b>67%</b></div></div>
+ </div></div>
+ <p class="note">Демо интерфейса: имена и цифры условные</p>
+ <div class="det">
+  <div><h3>Что я сделала</h3><ul><li>Определила показатели KPI для поддержки: FRT, TTR и CSAT</li><li>Описала логику расчёта так, чтобы её мог проверить любой сотрудник</li><li>Создала приложение внутри Bitrix24 — без отдельных таблиц и ручного подсчёта</li><li>Объяснила команде, как читать свои показатели</li></ul></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Bitrix24</span><span>KPI</span><span>FRT · TTR · CSAT</span><span>Аналитика</span></div></div>
+ </div>
+ <a class="next" href="#legalpart"><div><small>Следующий проект</small><b>@LegalPartbot</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="legalpart"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Telegram-бот · 2026</span><span class="st">Работает</span></div>
+ <h1>@LegalPartbot — бот для юриста</h1>
+ <p class="sub">Клиент сам выбирает услугу, записывается на приём и оплачивает — без переписки с юристом.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Запись к юристу шла через переписку: перечислить услуги, согласовать время, напомнить об оплате. Много ручных сообщений и риск потерять клиента.</p></div>
+  <div class="s"><small>Решение</small><p>Telegram-бот показывает услуги юриста, даёт выбрать удобное время и сразу принимает оплату выбранной услуги.</p></div>
+  <div class="r"><small>Результат</small><b>Запись + оплата</b><p>Юрист получает готовую оплаченную запись, а клиент проходит путь за пару минут.</p></div>
+ </div>
+ <div class="demo">
+  <div class="ph"><div class="scr"><div class="bar"><div class="av">LP</div><div><b>LegalPart</b><small>бот</small></div></div><div class="msgs" id="c1"><div class="m">Здравствуйте! Помогу записаться к юристу. Выберите услугу:</div><div class="m u">Консультация</div><div class="m">Консультация · 60 минут. Выберите удобное время:</div><div class="m u">Пт 14:00</div><div class="m">Запись на пятницу, 14:00. Осталось оплатить услугу.</div><div class="m u">Оплатить</div><div class="m">✓ Оплата получена. Вы записаны, напомню за час до приёма.</div></div></div></div>
+  <div class="side"><div class="step"><i>1</i>Клиент выбирает услугу</div><div class="step"><i>2</i>Выбирает удобное время</div><div class="step"><i>3</i>Оплачивает в боте</div><div class="step"><i>4</i>Юрист получает оплаченную запись</div></div>
+ </div>
+ <p class="note">Диалог — иллюстрация сценария; сам бот работает в Telegram</p>
+ <div class="det">
+  <div><h3>Что я сделала</h3><ul><li>Разобрала ТЗ юриста и превратила его в сценарий бота</li><li>Продумала меню услуг, логику записи и оплаты</li><li>Протестировала все ветки диалога и запустила бота</li></ul><a class="tlink" href="https://t.me/LegalPartbot" target="_blank" rel="noopener">Открыть @LegalPartbot в Telegram ↗</a></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Telegram Bot</span><span>Сценарии</span><span>Онлайн-оплата</span><span>Тестирование</span></div></div>
+ </div>
+ <a class="next" href="#workbridge"><div><small>Следующий проект</small><b>@NAGWorkbridgeHelpBot</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="workbridge"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Telegram-бот · 2026</span><span class="st">Работает</span></div>
+ <h1>@NAGWorkbridgeHelpBot — поддержка WorkBridge</h1>
+ <p class="sub">Бот поддержки пользователей платформы WorkBridge.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Пользователи задают одни и те же вопросы — про вход, доступ, оплату. Ответы на них отнимают время команды, а сложные обращения теряются среди простых.</p></div>
+  <div class="s"><small>Решение</small><p>Бот сразу закрывает типовые вопросы, а сложные передаёт специалисту уже с описанием проблемы.</p></div>
+  <div class="r"><small>Результат</small><b>Быстрый ответ</b><p>Пользователь получает помощь без ожидания, команда тратит время только на сложные случаи.</p></div>
+ </div>
+ <div class="demo">
+  <div class="ph"><div class="scr"><div class="bar"><div class="av" style="background:#120d0f">WB</div><div><b>WorkBridge Help</b><small>бот</small></div></div><div class="msgs" id="c2"><div class="m">Привет! Это поддержка WorkBridge. С чем помочь?</div><div class="m u">Вход и доступ</div><div class="m">Нажмите «Забыли пароль?» на экране входа. Получилось?</div><div class="m u">Нет, не помогло</div><div class="m">Опишите проблему одним сообщением, передам специалисту.</div><div class="m u">Письмо для восстановления не приходит</div><div class="m">✓ Заявка передана специалисту. Ответим в этом чате.</div></div></div></div>
+  <div class="side"><div class="step"><i>1</i>Пользователь выбирает тему</div><div class="step"><i>2</i>Бот даёт готовое решение</div><div class="step"><i>3</i>Не помогло — описывает проблему</div><div class="step"><i>4</i>Специалист получает готовую заявку</div></div>
+ </div>
+ <p class="note">Диалог — иллюстрация сценария; сам бот работает в Telegram</p>
+ <div class="det">
+  <div><h3>Что я сделала</h3><ul><li>Собрала типовые вопросы пользователей и ответы на них</li><li>Построила дерево тем и правило передачи специалисту</li><li>Протестировала сценарии и запустила бота</li></ul><a class="tlink" href="https://t.me/NAGWorkbridgeHelpBot" target="_blank" rel="noopener">Открыть @NAGWorkbridgeHelpBot в Telegram ↗</a></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Telegram Bot</span><span>База знаний</span><span>Сценарии поддержки</span></div></div>
+ </div>
+ <a class="next" href="#nag-crm"><div><small>Следующий проект</small><b>Работа с заявками в Binotel CRM</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="nag-crm"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>NAG Marketing Investment Group · 2026</span><span class="st">Внедрение CRM</span></div>
+ <h1>Работа с заявками в Binotel CRM</h1>
+ <p class="sub">Логика обработки входящих заявок для отдела продаж: от первого касания до этапа сделки.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Заявки с сайта и из Meta приходили без правил: кто берёт заявку и на каком этапе сделка — было непонятно.</p></div>
+  <div class="s"><small>Решение</small><p>Описала этапы сделок, правила распределения заявок и права доступа, спроектировала воронки, написала базу знаний и обучила команду.</p></div>
+  <div class="r"><small>Результат</small><b>7 воронок</b><p>2 из них в ежедневной работе, 4 сотрудника обучены работе в CRM.</p></div>
+ </div>
+ <div class="demo"><div class="nag">
+  <div class="route"><div class="bx">Сайт<br>+ Meta</div><span class="ar">→</span><div class="bx c">Правила распределения</div><span class="ar">→</span><div class="bx">Менеджер и этап сделки</div></div>
+  <div class="fnl"><div class="live"><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>в работе</div><div class="live"><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>в работе</div><div><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>№3</div><div><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>№4</div><div><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>№5</div><div><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>№6</div><div><svg viewBox="0 0 40 46"><path d="M3 4h34l-12 18v18l-10 4V22z"/></svg>№7</div></div>
+  <div class="mini"><div><b>7</b><span>воронок в проекте</span></div><div><b>4</b><span>обученных сотрудника</span></div><div><b>4+</b><span>баг-репорта разработчикам</span></div></div>
+ </div></div>
+ <div class="det">
+  <div><h3>Что я сделала</h3><ul><li>Спроектировала процесс обработки заявок: этапы, распределение, права доступа</li><li>Подготовила базу знаний и инструкции по работе с заявками и сделками</li><li>Обучила 4 сотрудников работе в CRM</li><li>Подготовила предложения к ТЗ сайта нового проекта и передала 4+ баг-репорта разработчикам</li><li>Сделала 2 Telegram-бота для задач отдела продаж</li></ul></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Binotel CRM</span><span>Описание процессов</span><span>База знаний</span><span>ТЗ</span><span>Баг-репорты</span></div></div>
+ </div>
+ <a class="next" href="#trainer"><div><small>Следующий проект</small><b>Интерактивный тренажёр</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="trainer"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Обучение · 2026</span><span class="st">Тренажёр</span></div>
+ <h1>Интерактивный тренажёр</h1>
+ <p class="sub">Формат обучения через практику: задание, действие, мгновенная проверка.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>Новички учатся работать в CRM и других программах на живых задачах: ошибки всплывают уже в работе, а наставник тратит время на одни и те же объяснения.</p></div>
+  <div class="s"><small>Решение</small><p>Интерактивный тренажёр: задания на реальных интерфейсах, проверка ответа сразу и разбор ошибки. Сначала собрала его для себя, чтобы прокачать тестирование.</p></div>
+  <div class="r"><small>Результат</small><b>Обучение без наставника</b><p>Тот же формат можно собрать для онбординга сотрудников под любую рабочую программу.</p></div>
+ </div>
+ <div class="demo w">
+  <form class="game" id="game" onsubmit="return false">
+   <h6>Найдите 3 бага в форме заявки</h6>
+   <p class="hint">Нажимайте на поля, где видите ошибку</p>
+   <label class="fld okf"><input type="checkbox" class="sr"><small>Имя клиента</small><span>Алишер Каримов</span><em>Здесь всё в порядке — ищите дальше</em></label>
+   <label class="fld"><input type="checkbox" class="sr bug b1"><small>Телефон</small><span>+998 93 12а-бв-45</span><em>Баг: телефон принимает буквы — нет валидации поля</em></label>
+   <label class="fld"><input type="checkbox" class="sr bug b2"><small>Дата визита</small><span>31.02.2026</span><em>Баг: несуществующая дата 31.02 — календарь её пропустил</em></label>
+   <label class="fld sub"><input type="checkbox" class="sr bug b3"><span>Отпарвить</span><em>Баг: опечатка в кнопке — «Отпарвить»</em></label>
+   <div class="gs"><span id="gcount">Найдено </span><div class="dots"><i></i><i></i><i></i></div><button type="reset">Заново</button></div>
+   <p class="done">Все баги найдены! Так же устроены тренажёры для сотрудников.</p>
+  </form>
+ </div>
+ <div class="det">
+  <div><h3>Где пригодится</h3><ul><li>Онбординг новичков: работа в CRM, заполнение карточек, этапы сделки</li><li>Отработка типовых ошибок до того, как они случатся с клиентом</li><li>Проверка знаний после обучения без наставника рядом</li></ul></div>
+  <div><h3>Инструменты</h3><div class="tags"><span>Тестирование</span><span>Баг-репорты</span><span>Обучение персонала</span><span>Claude</span></div></div>
+ </div>
+ <a class="next" href="#events"><div><small>Следующий проект</small><b>Организация мероприятий</b></div><i>→</i></a>
+</div></section></article>
+
+<article class="pg" id="events"><section class="band"><div class="wrap">
+ <a class="back" href="#work">← Все проекты</a>
+ <div class="meta"><span>Студенчество · САФУ</span><span class="st">Координация команды</span></div>
+ <h1>Организация мероприятий</h1>
+ <p class="sub">Мероприятия разного уровня во время учёбы: БСФ, «Время первых», Школа актива.</p>
+ <div class="psr">
+  <div class="p"><small>Проблема</small><p>У мероприятия много участников, задач и жёстких сроков, а команда — студенты-волонтёры со своей учёбой. Без чёткого распределения что-то обязательно выпадает.</p></div>
+  <div class="s"><small>Решение</small><p>Распределяла задачи между командой, держала общий план подготовки, проводила встречи и следила, чтобы каждый блок был готов к сроку.</p></div>
+  <div class="r"><small>Результат</small><b>3 формата</b><p>Мероприятия разного уровня проведены — и опыт координации, который я использую в работе до сих пор.</p></div>
+ </div>
+ <div class="demo w" style="flex-direction:column">
+  <div class="evc"><div><b>БСФ</b><span>организация и координация</span></div><div><b>«Время первых»</b><span>организация и координация</span></div><div><b>Школа актива</b><span>организация и координация</span></div></div>
+  <div class="ev">
+   <div class="ev-h"><b>План подготовки мероприятия</b><span>команда · задачи · сроки</span></div>
+   <div class="evr"><span>Площадка</span><div class="evt"><i style="--l:0%;--w:30%">Поиск и бронь</i></div></div>
+   <div class="evr"><span>Программа</span><div class="evt"><i class="k" style="--l:12%;--w:42%">Спикеры и тайминг</i></div></div>
+   <div class="evr"><span>Команда</span><div class="evt"><i style="--l:20%;--w:55%">Роли и задачи</i></div></div>
+   <div class="evr"><span>Участники</span><div class="evt"><i class="k" style="--l:38%;--w:44%">Регистрация</i></div></div>
+   <div class="evr"><span>День «Х»</span><div class="evt"><i style="--l:84%;--w:16%">Проведение</i></div></div>
+   <div class="ev-day">Пример плана подготовки</div>
+  </div>
+ </div>
+ <div class="det">
+  <div><h3>Что я делала</h3><ul><li>Распределяла задачи между участниками команды</li><li>Составляла план подготовки и следила за сроками</li><li>Проводила встречи команды и собирала статус по задачам</li><li>Решала организационные вопросы: площадки, участники, программа</li></ul></div>
+  <div><h3>Навыки</h3><div class="tags"><span>Организация мероприятий</span><span>Team management</span><span>Планирование</span><span>Контроль сроков</span></div></div>
+ </div>
+ <a class="next" href="#upcrm"><div><small>Следующий проект</small><b>UpCrm — своя CRM</b></div><i>→</i></a>
+</div></section></article>
+
+<div class="lb" id="cert"><a class="lbx" href="#edu" aria-label="Закрыть"></a><div class="lbi"><a class="lbc" href="#edu" aria-label="Закрыть">×</a><img src="cert.jpg" alt="Сертификат Claude 101"></div></div>
+
+<footer><div class="wrap"><span>© 2026 Диана Панова</span><span>Автоматизация процессов · Управление проектами · Внедрение CRM</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+
+// progress bar
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/((h.scrollHeight-h.clientHeight)||1)})`},{passive:true});
+
+// counters
+const count=el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'';const fmt=v=>pre+v.toFixed(dec).replace('.',',');
+ if(reduce){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1500),e=1-(1-p)**3;el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+// reveal + bars
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+ t.querySelectorAll('[data-to]').forEach(count);t.querySelectorAll('.fillb,.kbar i,.evt i').forEach(f=>f.classList.add('go'));io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>{const p=el.parentElement;if(p.classList.contains('stats')||p.classList.contains('trio')||p.classList.contains('pcs'))el.style.transitionDelay=([...p.children].indexOf(el)%4)*0.07+'s';io.observe(el)});
+const barIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fillb,.kbar i,.evt i').forEach(f=>f.classList.add('go'));barIO.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.kpi,.qc,.ev').forEach(el=>barIO.observe(el));
+
+// routing: scroll to top when a project page opens
+const route=()=>{const el=location.hash&&document.getElementById(location.hash.slice(1));
+ if(el&&el.classList.contains('pg')){scrollTo(0,0);document.title=el.querySelector('h1').textContent+' — Диана Панова'}else document.title='Диана Панова — портфолио'};
+addEventListener('hashchange',route);route();
+
+// kanban
+const kb=$('#kb'),colEls=[...kb.children];
+const upd=()=>colEls.forEach(c=>c.querySelector('h5 span').textContent=c.querySelectorAll('.kc').length);
+const move=(card,to)=>{const a=card.getBoundingClientRect();to.appendChild(card);const b=card.getBoundingClientRect();card.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`,boxShadow:'0 12px 24px rgba(0,0,0,.2)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});upd()};
+let kbOn=false;new IntersectionObserver(es=>{kbOn=es[0].isIntersecting},{threshold:.2}).observe(kb);
+if(!reduce)setInterval(()=>{if(!kbOn||document.hidden)return;const last=colEls[3];if(last.querySelectorAll('.kc').length>2){move(last.querySelector('.kc'),colEls[0]);return}
+ const opts=[0,1,2].filter(i=>colEls[i].querySelector('.kc'));const i=opts[Math.floor(Math.random()*opts.length)];move(colEls[i].querySelector('.kc:last-of-type'),colEls[i+1])},1500);
+
+// chats
+const scripts={c1:[{b:'Здравствуйте! Помогу записаться к юристу. Выберите услугу:',k:['Консультация','Проверка договора','Сопровождение сделки']},{u:'Консультация'},{b:'Консультация · 60 минут. Выберите удобное время:',k:['Пт 14:00','Пт 16:30','Сб 11:00']},{u:'Пт 14:00'},{b:'Запись на пятницу, 14:00. Осталось оплатить услугу.',k:['Оплатить']},{u:'Оплатить'},{b:'✓ Оплата получена. Вы записаны, напомню за час до приёма.'}],
+ c2:[{b:'Привет! Это поддержка WorkBridge. С чем помочь?',k:['Вход и доступ','Оплата','Другой вопрос']},{u:'Вход и доступ'},{b:'Нажмите «Забыли пароль?» на экране входа. Получилось?',k:['Да, спасибо','Нет, не помогло']},{u:'Нет, не помогло'},{b:'Опишите проблему одним сообщением, передам специалисту.'},{u:'Письмо для восстановления не приходит'},{b:'✓ Заявка передана специалисту. Ответим в этом чате.'}]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const runChat=async id=>{const box=document.getElementById(id),sc=scripts[id];
+ const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.textContent='';if(cls==='typing')d.innerHTML='<i></i><i></i><i></i>';else if(cls==='kbd')html.forEach(x=>{const s=document.createElement('span');s.textContent=x;d.appendChild(s)});else d.textContent=html;
+  box.appendChild(d);while(box.scrollHeight>box.clientHeight+2&&box.children.length>1)box.firstElementChild.remove();return d};
+ for(;;){box.innerHTML='';let kbd=null;
+  for(const s of sc){if(s.u){if(kbd){const h=[...kbd.children].find(x=>x.textContent===s.u);if(h)h.classList.add('hit');await wait(500);kbd.remove();kbd=null}add('m u',s.u);await wait(700)}
+   else{const t=add('typing');await wait(900);t.remove();add('m',s.b);if(s.k){await wait(250);kbd=add('kbd',s.k)}await wait(1100)}}
+  await wait(3500)}};
+if(!reduce){const chatIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runChat(e.target.id);chatIO.unobserve(e.target)}}),{threshold:.3});
+ ['c1','c2'].forEach(id=>chatIO.observe(document.getElementById(id)))}
+
+// process tabs
+const tbs=[...$('#tl').children],pns=[...$('#pw').children];
+const show=i=>{tbs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});pns.forEach((p,j)=>p.hidden=j!==i)};
+tbs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+5)%5;show(n);tbs[n].focus()}})});
+
+// copy
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Скопировано'}catch(err){b.textContent='Не удалось'}setTimeout(()=>b.textContent='Копировать',1800)}));
+}
+</script>
+</body>
+</html>
